@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Brand Details</title>
+    <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+    <script defer
+            src="/js/brand-details.js" type="module"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<div class="container mt-5 flex-grow-1 brandId" th:id="${brand.id}">
+    <h2 class="text-center mb-4"><span th:text="${brand.brandName}">Brand Name</span></h2>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 800px;">
+        <div class="card-body">
+            <p class="card-text">
+                <strong>CEO:</strong> <span id="ceo-name" th:text="${brand.ceo}">CEO Name</span>
+                <button class="btn btn-warning btn-sm ms-3" data-bs-toggle="modal" data-bs-target="#changeCeoModal">
+                    Change CEO
+                </button><br>
+                <strong>Country of Origin:</strong> <span th:text="${brand.countryOfOrigin}">Country</span>
+
+            </p>
+            <h6 class="mt-3">Associated Garments:</h6>
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center" th:each="garment : ${garments}">
+                    <span>
+                        <a th:href="@{'/allgarments/details?garmentId=' + ${garment.id}}" th:text="${garment.styleName}"></a>
+                    </span>
+                    <form th:action="@{'/allgarments/deletefrombrand'}" method="post" style="margin: 0;">
+                        <input type="hidden" name="garmentId" th:value="${garment.id}" />
+                        <input type="hidden" name="brandId" th:value="${brand.id}" />
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+
+            <!-- Delete Brand Button -->
+            <div class="d-flex justify-content-center mt-4">
+                <form th:action="@{'/allbrands/delete'}" method="post">
+                    <input type="hidden" name="brandId" th:value="${brand.id}" />
+                    <button type="submit" class="btn btn-danger btn-block">
+                        Delete Brand
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal for Changing CEO -->
+<div class="modal fade" id="changeCeoModal" tabindex="-1" aria-labelledby="changeCeoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="changeCeoModalLabel">Change CEO</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="change-ceo-form">
+                    <div class="mb-3">
+                        <label for="new-ceo" class="form-label">New CEO</label>
+                        <input type="text" class="form-control" id="new-ceo" required />
+                        <!-- Error message -->
+                        <div id="ceo-error-message" class="invalid-feedback" style="display: none;">
+                            CEO name cannot be empty. Please enter a valid CEO name.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:insert="fragments/footer :: footer"></div>
+
+</body>
+</html>

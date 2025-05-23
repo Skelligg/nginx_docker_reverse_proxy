@@ -1,0 +1,62 @@
+###
+### Status 200
+
+GET http://localhost:8080/api/brands/Nike HTTP/1.1
+Accept: application/json
+
+###
+### Status 404
+
+GET http://localhost:8080/api/brands/123
+Accept: application/json
+
+
+###
+### Status 204
+
+DELETE http://localhost:8080/api/brands/1 HTTP/1.1
+
+###
+### Status 404 as brand with id 99 does not exist
+
+DELETE http://localhost:8080/api/brands/99 HTTP/1.1
+
+###
+
+POST http://localhost:8080/api/brands
+Accept: application/json
+Content-Type: application/json
+
+{
+  "brandName": "Test",
+  "countryOfOrigin": "Ireland",
+  "ceo": "Michael"
+}
+
+###
+
+POST http://localhost:8080/api/brands
+Accept: application/json
+Content-Type: application/json
+
+{
+
+}
+
+###
+
+PATCH http://localhost:8080/api/brands/1
+Content-Type: application/json
+
+{
+  "ceo": "New Ceo"
+}
+
+###
+
+PATCH http://localhost:8080/api/brands/1
+Content-Type: application/json
+
+{
+  "ceo": ""
+}

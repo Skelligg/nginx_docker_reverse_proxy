@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Login</title>
+  <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<!-- Login Form -->
+<div class="container d-flex justify-content-center align-items-center flex-grow-1">
+  <div class="col-md-6 col-lg-4">
+    <div class="card shadow">
+      <div class="card-body">
+        <h4 class="card-title text-center mb-4">Login</h4>
+        <form th:action="@{/login}" method="post">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+          </div>
+          <div th:if="${param.error}" class="alert alert-danger">
+            Invalid username or password.
+          </div>
+          <div th:if="${param.logout}" class="alert alert-success">
+            You have been logged out successfully.
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Users Table -->
+<div class="container mt-5">
+  <h4 class="text-center">User Information</h4>
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th scope="col">Username</th>
+      <th scope="col">Password</th>
+      <th scope="col">Role</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- User 1 -->
+    <tr>
+      <td>michael@gmail.com</td>
+      <td>123</td>
+      <td>USER</td>
+    </tr>
+    <!-- User 2 -->
+    <tr>
+      <td>matthew@gmail.com</td>
+      <td>123</td>
+      <td>USER</td>
+    </tr>
+    <!-- User 3 -->
+    <tr>
+      <td>admin@admin.com</td>
+      <td>123</td>
+      <td>ADMIN</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Footer -->
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

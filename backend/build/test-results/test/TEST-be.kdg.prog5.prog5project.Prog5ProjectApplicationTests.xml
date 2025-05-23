@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="be.kdg.prog5.prog5project.Prog5ProjectApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-05-21T13:23:30" hostname="Michaels-MacBook-Air.local" time="0.236">
+  <properties/>
+  <testcase name="contextLoads()" classname="be.kdg.prog5.prog5project.Prog5ProjectApplicationTests" time="0.236"/>
+  <system-out><![CDATA[15:23:28.234 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [be.kdg.prog5.prog5project.Prog5ProjectApplicationTests]: Prog5ProjectApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:23:28.270 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration be.kdg.prog5.prog5project.Prog5ProjectApplication for test class be.kdg.prog5.prog5project.Prog5ProjectApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2025-05-21T15:23:28.401+02:00  INFO 28000 --- [Prog4Project] [    Test worker] b.k.p.p.Prog5ProjectApplicationTests     : Starting Prog5ProjectApplicationTests using Java 21.0.7 with PID 28000 (started by michaellukyanov in /Users/michaellukyanov/IdeaProjects/spring-backend-for-infra)
+2025-05-21T15:23:28.401+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] b.k.p.p.Prog5ProjectApplicationTests     : Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21T15:23:28.402+02:00  INFO 28000 --- [Prog4Project] [    Test worker] b.k.p.p.Prog5ProjectApplicationTests     : The following 1 profile is active: "test"
+2025-05-21T15:23:28.614+02:00  INFO 28000 --- [Prog4Project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-05-21T15:23:28.635+02:00  INFO 28000 --- [Prog4Project] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 5 JPA repository interfaces.
+2025-05-21T15:23:28.807+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-05-21T15:23:28.827+02:00  INFO 28000 --- [Prog4Project] [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2025-05-21T15:23:28.837+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-05-21T15:23:28.923+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-05-21T15:23:28.932+02:00  INFO 28000 --- [Prog4Project] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-05-21T15:23:29.014+02:00  INFO 28000 --- [Prog4Project] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@578b2dec
+2025-05-21T15:23:29.014+02:00  INFO 28000 --- [Prog4Project] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-05-21T15:23:29.027+02:00  WARN 28000 --- [Prog4Project] [    Test worker] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-05-21T15:23:29.033+02:00  INFO 28000 --- [Prog4Project] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.2
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-05-21T15:23:29.036+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] o.h.t.d.sql.spi.DdlTypeRegistry          : addDescriptor(2003, org.hibernate.type.descriptor.sql.internal.ArrayDdlTypeImpl@72f3acc9) replaced previous registration(org.hibernate.type.descriptor.sql.internal.ArrayDdlTypeImpl@319b1c77)
+2025-05-21T15:23:29.036+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] o.h.t.d.sql.spi.DdlTypeRegistry          : addDescriptor(6, org.hibernate.type.descriptor.sql.internal.CapacityDependentDdlType@584136c1) replaced previous registration(org.hibernate.type.descriptor.sql.internal.DdlTypeImpl@51d88c38)
+2025-05-21T15:23:29.371+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-05-21T15:23:29.379+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    set client_min_messages = WARNING
+Hibernate: 
+    set client_min_messages = WARNING
+2025-05-21T15:23:29.380+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.brand 
+       drop constraint if exists FKcdj30c0a3k2d7gsgjj9fwww9g
+Hibernate: 
+    alter table if exists public.brand 
+       drop constraint if exists FKcdj30c0a3k2d7gsgjj9fwww9g
+2025-05-21T15:23:29.384+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.garment 
+       drop constraint if exists FK9jj9abuiwpwl3qsyc0jtgxdq7
+Hibernate: 
+    alter table if exists public.garment 
+       drop constraint if exists FK9jj9abuiwpwl3qsyc0jtgxdq7
+2025-05-21T15:23:29.386+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.producer 
+       drop constraint if exists FKisa2ob5uc0ycjmuoqurw1em1w
+Hibernate: 
+    alter table if exists public.producer 
+       drop constraint if exists FKisa2ob5uc0ycjmuoqurw1em1w
+2025-05-21T15:23:29.388+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.producer 
+       drop constraint if exists FKnyrwqjf4yf0l951y4qvv9mwup
+Hibernate: 
+    alter table if exists public.producer 
+       drop constraint if exists FKnyrwqjf4yf0l951y4qvv9mwup
+2025-05-21T15:23:29.389+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists public.app_user cascade
+Hibernate: 
+    drop table if exists public.app_user cascade
+2025-05-21T15:23:29.394+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists public.brand cascade
+Hibernate: 
+    drop table if exists public.brand cascade
+2025-05-21T15:23:29.397+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists public.garment cascade
+Hibernate: 
+    drop table if exists public.garment cascade
+2025-05-21T15:23:29.401+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists public.garmentinfo cascade
+Hibernate: 
+    drop table if exists public.garmentinfo cascade
+2025-05-21T15:23:29.403+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    drop table if exists public.producer cascade
+Hibernate: 
+    drop table if exists public.producer cascade
+2025-05-21T15:23:29.408+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    create table public.app_user (
+        id bigint generated by default as identity,
+        email varchar(255),
+        password varchar(255),
+        role varchar(255) not null check (role in ('ROLE_USER','ROLE_ADMIN')),
+        primary key (id)
+    )
+Hibernate: 
+    create table public.app_user (
+        id bigint generated by default as identity,
+        email varchar(255),
+        password varchar(255),
+        role varchar(255) not null check (role in ('ROLE_USER','ROLE_ADMIN')),
+        primary key (id)
+    )
+2025-05-21T15:23:29.413+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    create table public.brand (
+        brandid integer generated by default as identity,
+        user_id bigint not null,
+        brand_name varchar(255) not null unique,
+        ceo varchar(255),
+        country_of_origin varchar(255),
+        primary key (brandid)
+    )
+Hibernate: 
+    create table public.brand (
+        brandid integer generated by default as identity,
+        user_id bigint not null,
+        brand_name varchar(255) not null unique,
+        ceo varchar(255),
+        country_of_origin varchar(255),
+        primary key (brandid)
+    )
+2025-05-21T15:23:29.417+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    create table public.garment (
+        garment_info_id integer not null,
+        garmentid integer generated by default as identity,
+        size smallint check (size between 0 and 5),
+        colour varchar(255),
+        style_name varchar(255),
+        primary key (garmentid)
+    )
+Hibernate: 
+    create table public.garment (
+        garment_info_id integer not null,
+        garmentid integer generated by default as identity,
+        size smallint check (size between 0 and 5),
+        colour varchar(255),
+        style_name varchar(255),
+        primary key (garmentid)
+    )
+2025-05-21T15:23:29.419+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    create table public.garmentinfo (
+        id integer generated by default as identity,
+        prod_cost float(53) not null,
+        prod_date date not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table public.garmentinfo (
+        id integer generated by default as identity,
+        prod_cost float(53) not null,
+        prod_date date not null,
+        primary key (id)
+    )
+2025-05-21T15:23:29.422+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    create table public.producer (
+        brand_id integer not null,
+        garment_id integer not null,
+        id integer generated by default as identity,
+        production_time time(6) not null,
+        factory_name varchar(255) not null,
+        location varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table public.producer (
+        brand_id integer not null,
+        garment_id integer not null,
+        id integer generated by default as identity,
+        production_time time(6) not null,
+        factory_name varchar(255) not null,
+        location varchar(255) not null,
+        primary key (id)
+    )
+2025-05-21T15:23:29.425+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.brand 
+       add constraint FKcdj30c0a3k2d7gsgjj9fwww9g 
+       foreign key (user_id) 
+       references public.app_user
+Hibernate: 
+    alter table if exists public.brand 
+       add constraint FKcdj30c0a3k2d7gsgjj9fwww9g 
+       foreign key (user_id) 
+       references public.app_user
+2025-05-21T15:23:29.427+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.garment 
+       add constraint FK9jj9abuiwpwl3qsyc0jtgxdq7 
+       foreign key (garment_info_id) 
+       references public.garmentinfo
+Hibernate: 
+    alter table if exists public.garment 
+       add constraint FK9jj9abuiwpwl3qsyc0jtgxdq7 
+       foreign key (garment_info_id) 
+       references public.garmentinfo
+2025-05-21T15:23:29.429+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.producer 
+       add constraint FKisa2ob5uc0ycjmuoqurw1em1w 
+       foreign key (brand_id) 
+       references public.brand
+Hibernate: 
+    alter table if exists public.producer 
+       add constraint FKisa2ob5uc0ycjmuoqurw1em1w 
+       foreign key (brand_id) 
+       references public.brand
+2025-05-21T15:23:29.432+02:00 DEBUG 28000 --- [Prog4Project] [    Test worker] org.hibernate.SQL                        : 
+    alter table if exists public.producer 
+       add constraint FKnyrwqjf4yf0l951y4qvv9mwup 
+       foreign key (garment_id) 
+       references public.garment
+Hibernate: 
+    alter table if exists public.producer 
+       add constraint FKnyrwqjf4yf0l951y4qvv9mwup 
+       foreign key (garment_id) 
+       references public.garment
+2025-05-21T15:23:29.436+02:00  INFO 28000 --- [Prog4Project] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-05-21T15:23:29.554+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-05-21T15:23:29.943+02:00  INFO 28000 --- [Prog4Project] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2025-05-21T15:23:29.972+02:00  INFO 28000 --- [Prog4Project] [    Test worker] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2025-05-21T15:23:30.208+02:00  INFO 28000 --- [Prog4Project] [    Test worker] b.k.p.p.Prog5ProjectApplicationTests     : Started Prog5ProjectApplicationTests in 1.891 seconds (process running for 2.292)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/michaellukyanov/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.15.11/a38b16385e867f59a641330f0362ebe742788ed8/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

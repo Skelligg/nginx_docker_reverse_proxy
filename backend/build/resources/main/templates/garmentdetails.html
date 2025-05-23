@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Garment Details</title>
+  <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<div class="container mt-5 flex-grow-1">
+  <h2 class="text-center mb-4"><span th:text="${garment.styleName}">Garment Name</span></h2>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <p class="card-text">
+        <strong>Colour:</strong> <span th:text="${garment.colour}">Colour</span><br>
+        <strong>Size:</strong> <span th:text="${garment.size}">Size</span><br>
+        <strong>Production Date:</strong> <span th:text="${garment.garmentInfo.productionDate}">Prod Date</span><br>
+        <strong>Cost of production:</strong> € <span th:text="${garment.garmentInfo.costOfProduction}">Cost</span>
+      </p>
+      <h6 class="mt-3">Associated Brands:</h6>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center" th:each="brand : ${brands}">
+          <a th:href="@{'/allbrands/details?brandId=' + ${brand.id}}" th:text="${brand.brandName}"></a>
+          <form th:action="@{'/allbrands/deletefromgarment'}" method="post" style="display: inline;">
+            <input type="hidden" name="brandId" th:value="${brand.id}" />
+            <input type="hidden" name="garmentId" th:value="${garment.id}" />
+            <button type="submit" class="btn btn-danger btn-sm">
+              <i class="bi bi-trash"></i>
+            </button>
+          </form>
+        </li>
+      </ul>
+
+      <!-- Delete Garment Button -->
+      <div class="d-flex justify-content-center mt-4">
+        <form th:action="@{'/allgarments/delete'}" method="post">
+          <input type="hidden" name="garmentId" th:value="${garment.id}" />
+          <button type="submit" class="btn btn-danger btn-block">
+            Delete Garment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer will be pushed to the bottom -->
+<div th:insert="fragments/footer :: footer"></div>
+
+</body>
+</html>
