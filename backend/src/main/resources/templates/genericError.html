@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Something Went Wrong</title>
+  <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<div class="container text-center flex-grow-1 mt-5">
+  <h1 class="display-4 text-warning">Something Went Wrong</h1>
+  <p class="lead">
+    We encountered an unexpected problem. Our team has been notified, and we are working on it.
+  </p>
+
+  <div>
+    <p><strong>Error:</strong> <span th:text="${error}">Unexpected Error</span></p>
+    <p><strong>Timestamp:</strong> <span th:text="${timestamp}">Timestamp</span></p>
+  </div>
+
+</div>
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

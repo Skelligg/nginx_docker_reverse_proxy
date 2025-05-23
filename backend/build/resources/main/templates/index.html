@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+<head>
+  <title>Home</title>
+  <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container mt-5 flex-grow-1">
+  <h1 class="text-center">Welcome to Our Garment and Brand Management System</h1>
+  <p class="text-center mt-3">
+    This site helps you manage garments and their associated brands efficiently.
+    You can add, view, and sort your data with ease.
+  </p>
+  <div class="row mt-5">
+    <div class="col-md-6">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Garments</h5>
+          <p class="card-text">
+            <span th:text="${garmentCount}">0</span> garments saved.
+          </p>
+          <a th:href="@{/garments}">
+          <button class="btn btn-outline-primary"  sec:authorize="isAuthenticated()">See Garments</button>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Total Brands</h5>
+          <p class="card-text">
+            <span th:text="${brandCount}">0</span> brands saved.
+          </p>
+          <a th:href="@{/brands}">
+          <button class="btn btn-outline-primary" th:action="@{/brands}" sec:authorize="isAuthenticated()">See Brands</button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

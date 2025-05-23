@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Database Error</title>
+    <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<div class="container text-center flex-grow-1 mt-5">
+    <h1 class="display-4 text-danger">Oops! Database Error</h1>
+    <p class="lead">
+        We're experiencing issues connecting to the database. Please try again later.
+    </p>
+
+    <div>
+        <p><strong>Status:</strong> <span th:text="${status}">500</span></p>
+        <p><strong>Error:</strong> <span th:text="${error}">Database Error</span></p>
+        <p><strong>Timestamp:</strong> <span th:text="${timestamp}">Timestamp</span></p>
+    </div>
+
+</div>
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>

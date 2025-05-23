@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add a Garment</title>
+    <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body>
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<div class="container mt-5">
+    <h2>Add a New Garment</h2>
+    <form th:action="@{/allgarments/add}" method="post" th:object="${garment}">
+        <!-- General Error Alert -->
+        <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+            <p>The form contained errors. Please correct them and try again.</p>
+        </div>
+
+        <!-- Style Name Field -->
+        <div class="mb-3">
+            <label for="styleName" class="form-label">Style Name</label>
+            <input type="text" class="form-control" id="styleName" name="styleName" th:field="*{styleName}">
+            <div class="text-danger" th:if="${#fields.hasErrors('styleName')}" th:errors="*{styleName}"></div>
+        </div>
+
+        <!-- Colour Field -->
+        <div class="mb-3">
+            <label for="colour" class="form-label">Colour</label>
+            <input type="text" class="form-control" id="colour" name="colour" th:field="*{colour}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('colour')}" th:errors="*{colour}"></div>
+        </div>
+
+        <!-- Size Dropdown Field -->
+        <div class="mb-3">
+            <label for="size" class="form-label">Size</label>
+            <select class="form-control" id="size" name="size" th:field="*{size}" required>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('size')}" th:errors="*{size}"></div>
+        </div>
+
+
+        <!-- Production Date Field -->
+        <div class="mb-3">
+            <label for="productionDate" class="form-label">Production Date</label>
+            <input type="date" class="form-control" id="productionDate" name="productionDate" th:field="*{productionDate}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('productionDate')}" th:errors="*{productionDate}"></div>
+        </div>
+
+        <!-- Cost of Production Field -->
+        <div class="mb-3">
+            <label for="costOfProduction" class="form-label">Cost of Production</label>
+            <input type="number" class="form-control" id="costOfProduction" name="costOfProduction" step="0.01" th:field="*{costOfProduction}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('costOfProduction')}" th:errors="*{costOfProduction}"></div>
+        </div>
+
+        <!-- Brand Selection Field -->
+        <div class="mb-3">
+            <label for="brands" class="form-label">Select Brands</label>
+            <select multiple class="form-control" id="brands" name="brandIds" th:field="*{brandIds}">
+                <option th:each="brand : ${brands}" th:value="${brand.id}" th:text="${brand.brandName}"></option>
+            </select>
+            <div class="text-danger" th:if="${#fields.hasErrors('brandIds')}" th:errors="*{brandIds}"></div>
+            <div class="form-text">Hold down the Ctrl (Windows) / Command (Mac) key to select multiple options.</div>
+
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">Add Garment</button>
+    </form>
+</div>
+
+
+<div th:insert="fragments/footer :: footer"></div>
+
+</body>
+</html>

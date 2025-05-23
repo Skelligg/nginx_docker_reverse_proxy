@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add a Brand</title>
+    <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<!-- Main Content -->
+<div class="container mt-5 flex-grow-1">
+    <h2>Add a New Brand</h2>
+    <form th:action="@{/allbrands/add}" th:object="${brand}" method="post">
+        <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+            <p>The Form contained errors. Please correct them and try again.</p>
+        </div>
+
+        <!-- Brand Name Field -->
+        <div class="mb-3">
+            <label for="brandName" class="form-label">Brand Name</label>
+            <input type="text" class="form-control" id="brandName" name="brandName" th:field="*{brandName}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('brandName')}" th:errors="*{brandName}"></div>
+        </div>
+
+        <!-- CEO Field -->
+        <div class="mb-3">
+            <label for="ceo" class="form-label">CEO</label>
+            <input type="text" class="form-control" id="ceo" name="ceo" th:field="*{ceo}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('ceo')}" th:errors="*{ceo}"></div>
+        </div>
+
+        <!-- Country of Origin Field -->
+        <div class="mb-3">
+            <label for="countryOfOrigin" class="form-label">Country of Origin</label>
+            <input type="text" class="form-control" id="countryOfOrigin" name="countryOfOrigin" th:field="*{countryOfOrigin}" required>
+            <div class="text-danger" th:if="${#fields.hasErrors('countryOfOrigin')}" th:errors="*{countryOfOrigin}"></div>
+        </div>
+
+        <!-- Add a multi-select dropdown for garments -->
+        <div class="mb-3">
+            <label for="garments" class="form-label">Select Garments</label>
+            <select multiple class="form-select" id="garments" name="garmentIds" th:field="*{garmentIds}">
+                <option th:each="garment : ${garments}"
+                        th:value="${garment.id}"
+                        th:text="${garment.styleName}"></option>
+            </select>
+            <div class="form-text">Hold down the Ctrl (Windows) / Command (Mac) key to select multiple options.</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary">Add Brand</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer th:insert="fragments/footer :: footer" class="mt-auto bg-light py-3 text-center"></footer>
+
+</body>
+
+</html>
