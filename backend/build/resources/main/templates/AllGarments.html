@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Garments</title>
+    <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
+
+</head>
+<body>
+
+<div th:insert="fragments/navbar :: navbar"></div>
+
+<form th:action="@{/garments/filter}" method="get" class="mb-3">
+        <div class="input-group">
+            <input type="date" name="productionDate" class="form-control" placeholder="Production Date" aria-label="Production Date">
+            <input type="number" step="0.01" name="costOfProduction" class="form-control" placeholder="Cost of Production" aria-label="Cost of Production">
+            <button class="btn btn-primary" type="submit">Filter</button>
+        </div>
+    </form>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Garments</h2>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col" th:each="garment : ${garments}">
+            <a  th:href="@{/garments/details(garmentId=${garment.id})}" class="card h-100">
+                <img th:src="@{/images/clothing.png}" class="card-img-top" alt="Brand Image">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${garment.styleName}">Garment Name</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<!--    <div class="container mt-5">-->
+<!--        <h2 class="text-center mb-4">Garments</h2>-->
+<!--        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">-->
+<!--            <div class="col" th:each="garment : ${garments}">-->
+<!--                <div class="card h-100" style="cursor: pointer;"-->
+<!--                     th:data-style-name="${garment.styleName}"-->
+<!--                     th:data-colour="${garment.colour}"-->
+<!--                     th:data-size="${garment.size}"-->
+<!--                     th:data-production-date="${garment.garmentID.productionDate}"-->
+<!--                     th:data-cost-of-production="${garment.garmentID.costOfProduction}"-->
+<!--                     onclick="showGarmentDetails(this)">-->
+<!--                    <img th:src="@{/images/clothing.png}" class="card-img-top" alt="Garment Image">-->
+<!--                    <div class="card-body">-->
+<!--                        <h5 class="card-title" th:text="${garment.styleName}">Style</h5>-->
+<!--                        <p class="card-text">-->
+<!--                            Production Cost: € <span th:text="${garment.garmentID.costOfProduction}">Cost</span>-->
+<!--                        </p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+
+    <!--    <div class="container">-->
+<!--        <div class="row justify-content-center">-->
+<!--            <div class="col-md-10">-->
+<!--                <div class="table-responsive">-->
+<!--                    <table class="table table-bordered table-hover table-striped">-->
+<!--                        <thead class="table-light">-->
+<!--                        <tr>-->
+<!--                            <td>Garment ID: </td>-->
+<!--                            <td>Style Name:</td>-->
+<!--                            <td>Colour: </td>-->
+<!--                            <td>Size: </td>-->
+<!--                            <td>Production Date: </td>-->
+<!--                            <td>Cost of Production</td>-->
+<!--                        </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+
+<!--                        <tr th:each="garment:${garments}">-->
+<!--                            <td th:text="${garment.getGarmentID().getId()}"></td>-->
+<!--                            <td th:text="${garment.getStlyeName()}"></td>-->
+<!--                            <td th:text="${garment.getColour()}"></td>-->
+<!--                            <td th:text="${garment.getSize()}"></td>-->
+<!--                            <td th:text="${garment.getGarmentID().getProductionDate()}">-->
+<!--                            <td th:text="${garment.getGarmentID().getCostOfProduction()}">-->
+<!--                        </tr>-->
+<!--                        </tbody>-->
+<!--                    </table>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+    <!-- Modal for Garment Details -->
+<!--    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">-->
+<!--        <div class="modal-dialog">-->
+<!--            <div class="modal-content">-->
+<!--                <div class="modal-header">-->
+<!--                    <h5 class="modal-title" id="detailsModalLabel">Garment Details</h5>-->
+<!--                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--                </div>-->
+<!--                <div class="modal-body">-->
+<!--                    <p><strong>Style Name:</strong> <span id="modalStyleName"></span></p>-->
+<!--                    <p><strong>Colour:</strong> <span id="modalColour"></span></p>-->
+<!--                    <p><strong>Size:</strong> <span id="modalSize"></span></p>-->
+<!--                    <p><strong>Production Date:</strong> <span id="modalProductionDate"></span></p>-->
+<!--                    <p><strong>Cost of Production:</strong> <span id="modalCostOfProduction"></span></p>-->
+<!--                </div>-->
+<!--                <div class="modal-footer">-->
+<!--                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <script>-->
+<!--        function showGarmentDetails(cardElement) {-->
+<!--            // Retrieve data attributes from the clicked card element-->
+<!--            const styleName = cardElement.getAttribute('data-style-name');-->
+<!--            const colour = cardElement.getAttribute('data-colour');-->
+<!--            const size = cardElement.getAttribute('data-size');-->
+<!--            const productionDate = cardElement.getAttribute('data-production-date');-->
+<!--            const costOfProduction = cardElement.getAttribute('data-cost-of-production');-->
+
+<!--            // Populate the modal content with these details-->
+<!--            document.getElementById('modalStyleName').textContent = styleName;-->
+<!--            document.getElementById('modalColour').textContent = colour;-->
+<!--            document.getElementById('modalSize').textContent = size;-->
+<!--            document.getElementById('modalProductionDate').textContent = productionDate;-->
+<!--            document.getElementById('modalCostOfProduction').textContent = costOfProduction;-->
+
+<!--            // Show the modal-->
+<!--            const myModal = new bootstrap.Modal(document.getElementById('detailsModal'));-->
+<!--            myModal.show();-->
+<!--        }-->
+<!--    </script>-->
+
+    <div th:insert="fragments/footer :: footer"></div>
+
+</body>
+</html>

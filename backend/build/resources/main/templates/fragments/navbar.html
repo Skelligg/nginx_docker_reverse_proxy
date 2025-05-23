@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+>
+
+<body>
+<div th:fragment="navbar">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <!-- Brand -->
+      <a class="navbar-brand" th:href="@{/}">G&B Database</a>
+
+      <!-- Toggle Button -->
+      <button class="navbar-toggler p-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Collapsible Content -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- Left Links -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0" sec:authorize="isAuthenticated()">
+          <!-- Brands Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="brandsDropdown" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">Brands</a>
+            <ul class="dropdown-menu" aria-labelledby="brandsDropdown">
+              <li><a class="dropdown-item" th:href="@{/brands}">View Brands</a></li>
+              <li><a class="dropdown-item" th:href="@{/brands/add}">Add a Brand</a></li>
+            </ul>
+          </li>
+
+          <!-- Garments Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="garmentsDropdown" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">Garments</a>
+            <ul class="dropdown-menu" aria-labelledby="garmentsDropdown">
+              <li><a class="dropdown-item" th:href="@{/garments}">View Garments</a></li>
+              <li><a class="dropdown-item" th:href="@{/garments/add}">Add a Garment</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Right Links -->
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex align-items-lg-center gap-2">
+          <!-- Not Logged In -->
+          <li class="nav-item" sec:authorize="!isAuthenticated()">
+            <a class="nav-link" th:href="@{/login}" th:classappend="${page == 'login'} ? 'active' : ''">Login</a>
+          </li>
+
+          <!-- Logged In User Info -->
+          <li class="nav-item d-flex align-items-center" sec:authorize="isAuthenticated()">
+            <span class="navbar-text me-2">Welcome, <span th:text="${#strings.substringBefore(#authentication.name, '@')}"></span></span>
+          </li>
+          <li class="nav-item" sec:authorize="isAuthenticated()">
+            <form method="post" th:action="@{/logout}">
+              <button type="submit" class="btn btn-outline-secondary btn-sm">Logout</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+</body>
+</html>

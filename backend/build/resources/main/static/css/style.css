@@ -1,0 +1,34 @@
+.container{
+    margin-top: 25px;
+}
+
+.text-danger {
+    margin-top: 5px;
+}
+
+
+.input-group{
+    width: 50%;
+    margin: auto;
+    margin-top: 25px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.dropdown-menu {
+    width: 100%; /* Ensure it matches the width of the input field */
+    max-height: 200px; /* Limit height to avoid overflow */
+    overflow-y: auto; /* Add scroll for long lists */
+    border: 1px solid #ddd; /* Optional: Add a border for better visibility */
+}
+.dropdown-item:hover {
+    background-color: #f0f0f0; /* Highlight items on hover */
+}
