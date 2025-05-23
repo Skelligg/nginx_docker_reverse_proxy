@@ -1,0 +1,50 @@
+services:
+  ml_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ml_app
+    environment:
+      SPRING_DATASOURCE_URL: ${DB_URL}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS}
+    networks:
+      - ml_spring
+    depends_on:
+      - ml_db
+
+  nginx:
+    image: nginx:latest
+    container_name: ml_revproxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates
+      - ./nginx/certs:/etc/letsencrypt
+    environment:
+      - SERV_ADDR=${SUBDOMAIN}.duckdns.org
+    networks:
+      - ml_spring
+    depends_on:
+      - ml_app
+
+  ml_db:
+    image: postgres:15
+    container_name: ml_db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: mydb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ml_spring
+
+volumes:
+  pgdata:
+
+networks:
+  ml_spring:
+    driver: bridge
+
