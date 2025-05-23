@@ -1,7 +1,7 @@
 services:
   ml_app:
     build:
-      context: .
+      context: ./springBootApp
       dockerfile: Dockerfile
     container_name: ml_app
     environment:
@@ -38,6 +38,14 @@ services:
       POSTGRES_DB: mydb
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - ml_spring
+
+  ml_cpp_ireland:
+    build:
+      context: ./cppApp
+      dockerfile: Dockerfile
+    container_name: ml_cpp_ireland
     networks:
       - ml_spring
 
