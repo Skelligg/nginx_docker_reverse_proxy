@@ -1,4 +1,4 @@
-# Michael Lukyanov Infrastructure 3 Project
+# IaaS Project
 
 This project sets up a multi-container environment using Docker Compose, 
 combining a Spring Boot backend, a C++ web application, a PostgreSQL database 
